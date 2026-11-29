@@ -16,6 +16,11 @@ option(CRASHOUT_ENABLE_TESTS "Build Crashout's tests" ${PROJECT_IS_TOP_LEVEL})
 option(CRASHOUT_ENABLE_EXAMPLES "Build Crashout's demo app" ${PROJECT_IS_TOP_LEVEL})
 
 include(Findeacp)
+
+# eacp sets its compile options (fat link-time-optimisation objects under Clang on Linux) for its
+# own directory only, so a project that added eacp first would leave Crashout's libraries without them.
+list(APPEND CMAKE_MODULE_PATH "${eacp_SOURCE_DIR}/CMake")
+include(TargetSetup)
 include(CrashReporting)
 
 if (PROJECT_IS_TOP_LEVEL)
